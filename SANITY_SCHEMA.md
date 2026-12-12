@@ -40,7 +40,7 @@
 
 | `_type` & Fixed `_id` | What Editors Manage                                                                   | Studio Icon (`@sanity/icons/*`)               |
 | --------------------- | ------------------------------------------------------------------------------------- | --------------------------------------------- |
-| `siteSettings`        | Admin toggles + Contact Us (email, phone, Instagram, YouTube)                         | `CogIcon` (`@sanity/icons/Cog`)               |
+| `siteSettings`        | Admin toggles + Contact Us (email, named phone numbers, Instagram, YouTube)            | `CogIcon` (`@sanity/icons/Cog`)               |
 | `donationSettings`    | Dynamic UPI QR code + Indian bank account details                                     | `CreditCardIcon` (`@sanity/icons/CreditCard`) |
 | `homePage`            | Standalone event photo/video slideshow + 3 dynamic impact numbers and editable labels | `HomeIcon` (`@sanity/icons/Home`)             |
 | `gallery`             | Ordered photo and video gallery                                                       | `ImageIcon` (`@sanity/icons/Image`)           |
@@ -147,11 +147,13 @@ Admin settings & Contact Us details.
 | `donationsEnabled` | `boolean`   | No       | `initialValue: true` — Turn off to temporarily hide/pause donations |
 | `announcementText` | `string`    | No       | Optional short notice banner (leave empty to hide)                  |
 | `email`            | `string`    | No       | `rule.email()` — Contact email (e.g. `thanal@mec.ac.in`)            |
-| `phone`            | `string`    | No       | Contact phone number                                                |
+| `contactNumbers`   | `array`     | No       | Up to 2 `{ name, phone }` entries (`rule.max(2)`); both fields optional |
 | `instagramUrl`     | `url`       | No       | `rule.uri({ scheme: ['https', 'http'] })`                           |
 | `youtubeUrl`       | `url`       | No       | `rule.uri({ scheme: ['https', 'http'] })`                           |
 
-> Tip for Studio UX: Group `email`, `phone`, `instagramUrl`, `youtubeUrl` inside a `"Contact Us"` `fieldset` so they appear neatly together.
+> `contactNumbers` entries are intentionally flexible: editors can save a name only, a phone number only, or both. The website displays whichever parts are present and only links a number when a phone is provided. The legacy single `phone` field has been removed; all phone numbers now live in `contactNumbers`.
+
+> Tip for Studio UX: Group `email`, `contactNumbers`, `instagramUrl`, `youtubeUrl` inside a `"Contact Us"` `fieldset` so they appear neatly together.
 
 ### 4.2 `donationSettings` (`_id: 'donationSettings'`)
 
@@ -336,13 +338,19 @@ export interface SanityImage {
   crop?: { top: number; bottom: number; left: number; right: number };
 }
 
+export interface ContactPerson {
+  _key: string;
+  name?: string;
+  phone?: string;
+}
+
 export interface SiteSettings {
   _id: "siteSettings";
   siteTitle?: string;
   donationsEnabled?: boolean;
   announcementText?: string;
   email?: string;
-  phone?: string;
+  contactNumbers?: ContactPerson[];
   instagramUrl?: string;
   youtubeUrl?: string;
 }
@@ -516,7 +524,11 @@ export interface OpinionCard {
   donationsEnabled,
   announcementText,
   email,
-  phone,
+  contactNumbers[]{
+    _key,
+    name,
+    phone
+  },
   instagramUrl,
   youtubeUrl
 }

@@ -1,5 +1,5 @@
 import {CogIcon} from '@sanity/icons/Cog'
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const siteSettings = defineType({
   name: 'siteSettings',
@@ -81,10 +81,36 @@ export const siteSettings = defineType({
       description: 'For example, thanal@mec.ac.in.',
     }),
     defineField({
-      name: 'phone',
-      title: 'Contact phone number',
-      type: 'string',
+      name: 'contactNumbers',
+      title: 'Contact numbers',
+      type: 'array',
       fieldset: 'contact',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'contactPerson',
+          title: 'Contact person',
+          fields: [
+            defineField({
+              name: 'name',
+              title: 'Name (optional)',
+              type: 'string',
+              description: 'For example, Arjun (Secretary).',
+            }),
+            defineField({
+              name: 'phone',
+              title: 'Phone number (optional)',
+              type: 'string',
+              description: 'For example, +91 98765 43210.',
+            }),
+          ],
+          preview: {
+            select: {title: 'name', subtitle: 'phone'},
+          },
+        }),
+      ],
+      validation: (rule) => rule.max(2),
+      description: 'Add up to two contact entries. Name and phone number are both optional.',
     }),
     defineField({
       name: 'instagramUrl',

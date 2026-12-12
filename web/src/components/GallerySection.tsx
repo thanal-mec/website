@@ -535,7 +535,9 @@ function GalleryLightbox({
 
 export function GallerySection({ media }: { media?: SlideshowItem[] }) {
   const slides = useMemo(() => (media ?? []).flatMap(resolveSlide), [media]);
+  const reduced = useReducedMotion();
   const trackRef = useRef<HTMLDivElement>(null);
+  const autoScrollVelocityRef = useRef(0);
   const [hasOverflow, setHasOverflow] = useState(false);
   const [scrollPos, setScrollPos] = useState<'start' | 'middle' | 'end'>('start');
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -570,6 +572,68 @@ export function GallerySection({ media }: { media?: SlideshowItem[] }) {
       resizeObserver.disconnect();
     };
   }, [slides.length]);
+
+  useEffect(() => {
+    if (reduced || lightboxIndex !== null) {
+      autoScrollVelocityRef.current = 0;
+      return;
+    }
+
+    let frameId = 0;
+    let lastTimestamp = 0;
+
+    const tick = (timestamp: number) => {
+      const track = trackRef.current;
+      const velocity = autoScrollVelocityRef.current;
+      if (track && velocity !== 0) {
+        const dt = lastTimestamp ? Math.min((timestamp - lastTimestamp) / 1000, 0.05) : 0.016;
+        track.scrollLeft += velocity * dt;
+      }
+      lastTimestamp = timestamp;
+      frameId = window.requestAnimationFrame(tick);
+    };
+
+    frameId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [reduced, lightboxIndex]);
+
+  const handleTrackPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (reduced || event.pointerType !== 'mouse' || lightboxIndex !== null) {
+      autoScrollVelocityRef.current = 0;
+      return;
+    }
+
+    const track = trackRef.current;
+    if (!track || track.scrollWidth <= track.clientWidth + 2) {
+      autoScrollVelocityRef.current = 0;
+      return;
+    }
+
+    const rect = track.getBoundingClientRect();
+    const edgeZone = Math.min(220, rect.width * 0.22);
+    const distLeft = event.clientX - rect.left;
+    const distRight = rect.right - event.clientX;
+    const maxSpeedPxPerSec = 180;
+
+    if (distLeft >= 0 && distLeft < edgeZone && track.scrollLeft > 1) {
+      const intensity = (edgeZone - distLeft) / edgeZone;
+      autoScrollVelocityRef.current = -(50 + intensity * maxSpeedPxPerSec);
+    } else if (
+      distRight >= 0 &&
+      distRight < edgeZone &&
+      track.scrollLeft < track.scrollWidth - track.clientWidth - 1
+    ) {
+      const intensity = (edgeZone - distRight) / edgeZone;
+      autoScrollVelocityRef.current = 50 + intensity * maxSpeedPxPerSec;
+    } else {
+      autoScrollVelocityRef.current = 0;
+    }
+  };
+
+  const handleTrackPointerLeave = () => {
+    autoScrollVelocityRef.current = 0;
+    setHoveredIndex(null);
+  };
 
   const scrollTrack = (direction: 'previous' | 'next') => {
     const track = trackRef.current;
@@ -625,7 +689,8 @@ export function GallerySection({ media }: { media?: SlideshowItem[] }) {
           className="gallery-track"
           role="region"
           aria-label="Event photo gallery"
-          onPointerLeave={() => setHoveredIndex(null)}
+          onPointerMove={handleTrackPointerMove}
+          onPointerLeave={handleTrackPointerLeave}
         >
           {slides.map((slide, index) => (
             <GalleryCard

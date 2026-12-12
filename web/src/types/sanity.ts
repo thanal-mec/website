@@ -23,6 +23,12 @@ export interface SanityImage {
   caption?: string;
 }
 
+export interface ContactPerson {
+  _key: string;
+  name?: string;
+  phone?: string;
+}
+
 export interface SiteSettings {
   _id: string;
   siteTitle: string;
@@ -34,7 +40,7 @@ export interface SiteSettings {
   donationsEnabled?: boolean;
   announcementText?: string;
   email: string;
-  phone: string;
+  contactNumbers?: ContactPerson[];
   instagramUrl?: string;
   youtubeUrl?: string;
 }
@@ -57,17 +63,17 @@ export interface DonationSettings {
 
 export type MediaItem =
   | {
-      _key: string;
-      mediaType: 'photo';
-      image: SanityImage;
-      caption?: string;
-    }
+    _key: string;
+    mediaType: 'photo';
+    image: SanityImage;
+    caption?: string;
+  }
   | {
-      _key: string;
-      mediaType: 'video';
-      videoUrl: string;
-      caption?: string;
-    };
+    _key: string;
+    mediaType: 'video';
+    videoUrl: string;
+    caption?: string;
+  };
 
 export type SlideshowItem = MediaItem;
 export type GalleryItem = MediaItem;
@@ -159,20 +165,6 @@ export interface AnnualReportSummary {
 
 export interface AnnualReportDetail extends AnnualReportSummary {
   content: PortableTextBlock[];
-}
-
-export interface InitiativeEvent {
-  _id: string;
-  title: string;
-  slug: string;
-  eventDate?: string;
-  coverImage?: SanityImage;
-  excerpt?: string;
-}
-
-export interface InitiativesData {
-  _id: string;
-  featuredEvents?: InitiativeEvent[];
 }
 
 export interface OpinionCard {

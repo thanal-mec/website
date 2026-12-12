@@ -10,7 +10,11 @@ export const SITE_SETTINGS_QUERY = `
     donationsEnabled,
     announcementText,
     email,
-    phone,
+    contactNumbers[]{
+      _key,
+      name,
+      phone
+    },
     instagramUrl,
     youtubeUrl
   }
