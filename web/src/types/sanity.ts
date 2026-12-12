@@ -25,8 +25,8 @@ export interface SanityImage {
 
 export interface ContactPerson {
   _key: string;
-  name: string;
-  phone: string;
+  name?: string;
+  phone?: string;
 }
 
 export interface SiteSettings {
@@ -41,7 +41,6 @@ export interface SiteSettings {
   announcementText?: string;
   email: string;
   contactNumbers?: ContactPerson[];
-  phone?: string;
   instagramUrl?: string;
   youtubeUrl?: string;
 }

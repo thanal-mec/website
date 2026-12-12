@@ -15,7 +15,6 @@ export const SITE_SETTINGS_QUERY = `
       name,
       phone
     },
-    phone,
     instagramUrl,
     youtubeUrl
   }

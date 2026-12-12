@@ -2033,7 +2033,8 @@ h2 em {
   gap: 18px;
 }
 
-.footer-nav a {
+.footer-nav a,
+.footer-contact-name {
   align-items: center;
   color: #5c7267;
   display: inline-flex;

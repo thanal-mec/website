@@ -2,6 +2,7 @@ import { RevealSection } from '@/components/RevealSection';
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { ArrowRight, Check, Instagram, Mail, Phone, Send, Youtube } from 'lucide-react';
+import { getContactNumbers } from '@/lib/contact';
 import { siteInfo } from '@/data/siteContent';
 import { useSiteData } from '@/lib/useSanityData';
 
@@ -18,10 +19,7 @@ export function ContactSection({ prefilledMessage = '', prefillVersion = 0 }: Co
   const [messageSent, setMessageSent] = useState(false);
 
   const contactEmail = siteSettings?.email?.trim();
-  const contactNumbers = (siteSettings?.contactNumbers ?? []).filter(
-    (item) => item.name?.trim() && item.phone?.trim(),
-  );
-  const legacyPhone = siteSettings?.phone?.trim();
+  const contactNumbers = getContactNumbers(siteSettings?.contactNumbers);
   const instagramUrl = siteSettings?.instagramUrl?.trim();
   const youtubeUrl = siteSettings?.youtubeUrl?.trim();
 
@@ -74,24 +72,37 @@ export function ContactSection({ prefilledMessage = '', prefillVersion = 0 }: Co
 
           {contactNumbers.length > 0 ? (
             <div className="contact-phones-list">
-              {contactNumbers.map((person) => (
-                <a
-                  key={person._key}
-                  className="contact-detail-item"
-                  href={`tel:${person.phone.replace(/\s+/g, '')}`}
-                >
-                  <Phone size={15} aria-hidden="true" />
-                  <span>
-                    <strong className="contact-person-name">{person.name}:</strong> {person.phone}
+              {contactNumbers.map((person) =>
+                person.phone ? (
+                  <a
+                    key={person.key}
+                    className="contact-detail-item"
+                    href={`tel:${person.tel}`}
+                    aria-label={
+                      person.name
+                        ? `Call ${person.name} at ${person.phone}`
+                        : `Call ${person.phone}`
+                    }
+                  >
+                    <Phone size={15} aria-hidden="true" />
+                    <span>
+                      {person.name ? (
+                        <>
+                          <strong className="contact-person-name">{person.name}:</strong>{' '}
+                          {person.phone}
+                        </>
+                      ) : (
+                        person.phone
+                      )}
+                    </span>
+                  </a>
+                ) : (
+                  <span key={person.key} className="contact-detail-item">
+                    {person.name}
                   </span>
-                </a>
-              ))}
+                ),
+              )}
             </div>
-          ) : legacyPhone ? (
-            <a className="contact-detail-item" href={`tel:${legacyPhone.replace(/\s+/g, '')}`}>
-              <Phone size={15} aria-hidden="true" />
-              <span>{legacyPhone}</span>
-            </a>
           ) : null}
 
           <span className="contact-address">
