@@ -2,7 +2,6 @@ export const storyContent = {
   eyebrow: 'Rooted at MEC · Since 2011',
   titlePrefix: 'What Thanal',
   titleAccent: 'Means',
-  fullForm: 'To Humans, A Noble Acme Life',
   caption: 'Humanity is our common ground.',
   lead: 'In Malayalam, Thanal means shade — a quiet shelter from harsh sun and uncertain days. Born at Government Model Engineering College, Kochi, it began with students choosing to notice and stand beside people navigating hardship.',
   body: 'What started as a campus promise has grown into an everyday habit of shared care — turning a single rupee saved daily, warm meals packed between classes, and steady support for dialysis patients into real relief.',

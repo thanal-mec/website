@@ -18,11 +18,6 @@ export function Footer() {
     <footer className="footer">
       <div className="footer-brand">
         <SiteLogo variant="footer" />
-        <span>
-          To Humans,
-          <br />
-          <em>A Noble Acme Life.</em>
-        </span>
       </div>
 
       <nav className="footer-nav" aria-label="Footer navigation">

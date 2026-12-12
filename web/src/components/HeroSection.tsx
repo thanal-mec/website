@@ -142,9 +142,13 @@ export function HeroSection({ heroDescription, slideshowMedia, onDonateClick }: 
           <div className="hero-copy-block">
             <p className="hero-kicker">Student-Powered Care, Compassion &amp; Community</p>
             <h1>
-              A little Kindness
+              <span className="hero-acronym-initial">T</span>o{' '}
+              <span className="hero-acronym-initial">H</span>umans,
               <br />
-              A Lasting Impact
+              <span className="hero-acronym-initial">A</span>{' '}
+              <span className="hero-acronym-initial">N</span>oble{' '}
+              <span className="hero-acronym-initial">A</span>cme{' '}
+              <span className="hero-acronym-initial">L</span>ife
             </h1>
             {heroLead ? <p className="hero-lead">{heroLead}</p> : null}
             {donationsEnabled ? (

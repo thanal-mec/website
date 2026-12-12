@@ -422,6 +422,10 @@ h2 em {
   margin: 0 0 16px;
 }
 
+.hero-acronym-initial {
+  color: var(--sage);
+}
+
 .hero-lead {
   color: rgba(244, 238, 222, 0.88);
   font-size: 15px;

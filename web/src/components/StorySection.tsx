@@ -31,9 +31,6 @@ export function StorySection() {
         <h2 id="what-thanal-means-heading">
           {storyContent.titlePrefix} <em>{storyContent.titleAccent}</em>
         </h2>
-        <p className="story-acronym">
-          <span>THANAL</span> — <em>{storyContent.fullForm}</em>
-        </p>
         <p className="story-lead">{storyContent.lead}</p>
         <p className="story-body">{storyContent.body}</p>
 
