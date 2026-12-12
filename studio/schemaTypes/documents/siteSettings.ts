@@ -1,5 +1,5 @@
 import {CogIcon} from '@sanity/icons/Cog'
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const siteSettings = defineType({
   name: 'siteSettings',
@@ -7,9 +7,9 @@ export const siteSettings = defineType({
   type: 'document',
   icon: CogIcon,
   fieldsets: [
-    {name: 'branding', title: 'Branding', options: {collapsible: true, collapsed: false}},
-    {name: 'website', title: 'Website settings', options: {collapsible: true, collapsed: false}},
-    {name: 'contact', title: 'Contact Us', options: {collapsible: true, collapsed: false}},
+    { name: 'branding', title: 'Branding', options: { collapsible: true, collapsed: false } },
+    { name: 'website', title: 'Website settings', options: { collapsible: true, collapsed: false } },
+    { name: 'contact', title: 'Contact Us', options: { collapsible: true, collapsed: false } },
   ],
   fields: [
     defineField({
@@ -24,7 +24,7 @@ export const siteSettings = defineType({
       title: 'Primary website logo',
       type: 'image',
       fieldset: 'branding',
-      options: {hotspot: false},
+      options: { hotspot: false },
       description: 'Used in the site navigation and as the default footer logo.',
     }),
     defineField({
@@ -32,7 +32,7 @@ export const siteSettings = defineType({
       title: 'Dark mode logo (optional)',
       type: 'image',
       fieldset: 'branding',
-      options: {hotspot: false},
+      options: { hotspot: false },
       description: 'Used in the dark site navigation when provided.',
     }),
     defineField({
@@ -40,14 +40,14 @@ export const siteSettings = defineType({
       title: 'Footer logo (optional)',
       type: 'image',
       fieldset: 'branding',
-      options: {hotspot: false},
+      options: { hotspot: false },
     }),
     defineField({
       name: 'favicon',
       title: 'Favicon',
       type: 'image',
       fieldset: 'branding',
-      options: {hotspot: false},
+      options: { hotspot: false },
       description: 'Used for the browser tab icon. A square image is recommended.',
     }),
     defineField({
@@ -81,27 +81,67 @@ export const siteSettings = defineType({
       description: 'For example, thanal@mec.ac.in.',
     }),
     defineField({
+      name: 'contactNumbers',
+      title: 'Contact numbers',
+      type: 'array',
+      fieldset: 'contact',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'contactPerson',
+          title: 'Contact person',
+          fields: [
+            defineField({
+              name: 'name',
+              title: 'Name',
+              type: 'string',
+              validation: (rule) => rule.required(),
+              description: 'For example, Arjun (Secretary).',
+            }),
+            defineField({
+              name: 'phone',
+              title: 'Phone number',
+              type: 'string',
+              validation: (rule) => rule.required(),
+              description: 'For example, +91 98765 43210.',
+            }),
+          ],
+          preview: {
+            select: {title: 'name', subtitle: 'phone'},
+          },
+        }),
+      ],
+      validation: (rule) => rule.max(2),
+      description: 'Add up to two contact numbers along with the person’s name.',
+    }),
+    defineField({
       name: 'phone',
-      title: 'Contact phone number',
+      title: 'Legacy contact phone number',
       type: 'string',
       fieldset: 'contact',
+      deprecated: {
+        reason: 'Use "Contact numbers" above so each phone number includes a name.',
+      },
+      readOnly: true,
+      hidden: ({value}) => value === undefined,
+      initialValue: undefined,
     }),
     defineField({
       name: 'instagramUrl',
       title: 'Instagram link (optional)',
       type: 'url',
       fieldset: 'contact',
-      validation: (rule) => rule.uri({scheme: ['https', 'http']}),
+      validation: (rule) => rule.uri({ scheme: ['https', 'http'] }),
     }),
     defineField({
       name: 'youtubeUrl',
       title: 'YouTube link (optional)',
       type: 'url',
       fieldset: 'contact',
-      validation: (rule) => rule.uri({scheme: ['https', 'http']}),
+      validation: (rule) => rule.uri({ scheme: ['https', 'http'] }),
     }),
   ],
   preview: {
-    prepare: () => ({title: 'Site, Branding & Contact Settings'}),
+    prepare: () => ({ title: 'Site, Branding & Contact Settings' }),
   },
 })

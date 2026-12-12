@@ -18,7 +18,10 @@ export function ContactSection({ prefilledMessage = '', prefillVersion = 0 }: Co
   const [messageSent, setMessageSent] = useState(false);
 
   const contactEmail = siteSettings?.email?.trim();
-  const contactPhone = siteSettings?.phone?.trim();
+  const contactNumbers = (siteSettings?.contactNumbers ?? []).filter(
+    (item) => item.name?.trim() && item.phone?.trim(),
+  );
+  const legacyPhone = siteSettings?.phone?.trim();
   const instagramUrl = siteSettings?.instagramUrl?.trim();
   const youtubeUrl = siteSettings?.youtubeUrl?.trim();
 
@@ -69,10 +72,25 @@ export function ContactSection({ prefilledMessage = '', prefillVersion = 0 }: Co
             </a>
           ) : null}
 
-          {contactPhone ? (
-            <a className="contact-detail-item" href={`tel:${contactPhone.replace(/\s+/g, '')}`}>
+          {contactNumbers.length > 0 ? (
+            <div className="contact-phones-list">
+              {contactNumbers.map((person) => (
+                <a
+                  key={person._key}
+                  className="contact-detail-item"
+                  href={`tel:${person.phone.replace(/\s+/g, '')}`}
+                >
+                  <Phone size={15} aria-hidden="true" />
+                  <span>
+                    <strong className="contact-person-name">{person.name}:</strong> {person.phone}
+                  </span>
+                </a>
+              ))}
+            </div>
+          ) : legacyPhone ? (
+            <a className="contact-detail-item" href={`tel:${legacyPhone.replace(/\s+/g, '')}`}>
               <Phone size={15} aria-hidden="true" />
-              <span>{contactPhone}</span>
+              <span>{legacyPhone}</span>
             </a>
           ) : null}
 

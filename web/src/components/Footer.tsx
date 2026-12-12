@@ -6,7 +6,10 @@ import { useSiteData } from '@/lib/useSanityData';
 export function Footer() {
   const { siteSettings } = useSiteData();
   const email = siteSettings?.email?.trim();
-  const phone = siteSettings?.phone?.trim();
+  const contactNumbers = (siteSettings?.contactNumbers ?? []).filter(
+    (item) => item.name?.trim() && item.phone?.trim(),
+  );
+  const legacyPhone = siteSettings?.phone?.trim();
   const instagramUrl = siteSettings?.instagramUrl?.trim();
   const youtubeUrl = siteSettings?.youtubeUrl?.trim();
   const siteTitle = siteSettings?.siteTitle?.trim() || 'Thanal MEC';
@@ -33,10 +36,23 @@ export function Footer() {
             <span>{email}</span>
           </a>
         ) : null}
-        {phone ? (
-          <a href={`tel:${phone.replace(/\s+/g, '')}`} aria-label={`Call ${phone}`}>
+        {contactNumbers.length > 0 ? (
+          contactNumbers.map((person) => (
+            <a
+              key={person._key}
+              href={`tel:${person.phone.replace(/\s+/g, '')}`}
+              aria-label={`Call ${person.name} at ${person.phone}`}
+            >
+              <Phone size={13} aria-hidden="true" />
+              <span>
+                {person.name} · {person.phone}
+              </span>
+            </a>
+          ))
+        ) : legacyPhone ? (
+          <a href={`tel:${legacyPhone.replace(/\s+/g, '')}`} aria-label={`Call ${legacyPhone}`}>
             <Phone size={13} aria-hidden="true" />
-            <span>{phone}</span>
+            <span>{legacyPhone}</span>
           </a>
         ) : null}
         {instagramUrl ? (

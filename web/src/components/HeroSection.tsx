@@ -68,7 +68,7 @@ export function HeroSection({ heroDescription, slideshowMedia, onDonateClick }: 
 
     const intervalId = window.setInterval(() => {
       setActiveSlideIndex((current) => (current + 1) % slides.length);
-    }, 6000);
+    }, 2000);
 
     return () => window.clearInterval(intervalId);
   }, [slideshowPaused, slides.length]);

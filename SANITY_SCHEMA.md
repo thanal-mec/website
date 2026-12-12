@@ -147,7 +147,8 @@ Admin settings & Contact Us details.
 | `donationsEnabled` | `boolean`   | No       | `initialValue: true` — Turn off to temporarily hide/pause donations |
 | `announcementText` | `string`    | No       | Optional short notice banner (leave empty to hide)                  |
 | `email`            | `string`    | No       | `rule.email()` — Contact email (e.g. `thanal@mec.ac.in`)            |
-| `phone`            | `string`    | No       | Contact phone number                                                |
+| `contactNumbers`   | `array`     | No       | Up to 2 `{ name, phone }` contact entries (`rule.max(2)`)           |
+| `phone`            | `string`    | No       | Legacy fallback phone number (deprecated in favor of `contactNumbers`) |
 | `instagramUrl`     | `url`       | No       | `rule.uri({ scheme: ['https', 'http'] })`                           |
 | `youtubeUrl`       | `url`       | No       | `rule.uri({ scheme: ['https', 'http'] })`                           |
 
